@@ -35,7 +35,9 @@ export default async function Home({ params }: Props) {
           <h2 className="text-xl font-semibold text-gray-700">
             Total de proyectos
           </h2>
-          <p className="text-gray-500 mt-2">{projectCount} proyectos</p>
+          <p className="text-gray-500 mt-2">
+            {projectCount} {projectCount === 1 ? "proyecto" : "proyectos"}
+          </p>
           <Link
             href={`/${tenant.slug}/projects`}
             className="mt-3 inline-block text-blue-600 hover:underline"

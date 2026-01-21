@@ -32,7 +32,9 @@ export default async function ProjectsPage({ params }: Props) {
         description={`Listado de proyectos de ${tenant.name}`}
       />
 
-      <p className=" text-gray-500  my-2">{projectCount} proyectos</p>
+      <p className=" text-gray-500  my-2">
+        {projectCount} {projectCount === 1 ? "proyecto" : "proyectos"}
+      </p>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Suspense fallback={<ProjectSkeleton size={projectCount} />}>
           <ListOfProjects tenant={tenant} />
