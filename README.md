@@ -6,8 +6,6 @@ Esta aplicación fue desarrollada como prueba técnica utilizando Next.js, con f
 
 La aplicación representa un sistema multi-tenant de proyectos, donde cada tenant corresponde a una organización distinta.
 
----
-
 ## Decisiones técnicas clave
 
 Se implementó una arquitectura basada en principios de Clean Architecture, con un enfoque cercano a DDD:
@@ -23,7 +21,7 @@ Otras decisiones relevantes:
 - El tenant utiliza un UUID como identificador interno no enumerable, mientras que el slug se usa como identificador público en la URL.
 - Se agregó el campo description a la entidad Project para enriquecer la vista de detalle, manteniendo los campos obligatorios indicados en los requerimientos.
 
-## Cómo resolviste el multi-tenant
+## Cómo resolví el multi-tenant
 
 El aislamiento entre tenants se garantiza a nivel de acceso a datos:
 
@@ -31,7 +29,7 @@ El aislamiento entre tenants se garantiza a nivel de acceso a datos:
 2. A partir del slug se resuelve el identificador único del tenant.
 3. Todos los servicios relacionados con proyectos reciben explícitamente el tenantId como parámetro, asegurando que los datos consultados correspondan únicamente a ese tenant.
 
-## Cómo separaste Server / Client:
+## Separación Server / Client
 
 Se priorizó el uso de Server Components para la carga inicial de datos, aprovechando las capacidades de renderizado del lado del servidor que ofrece Next.js.
 
@@ -39,7 +37,7 @@ Dado que las operaciones actuales son únicamente lecturas ejecutadas al renderi
 
 Para escenarios más dinámicos (creación, edición o acciones del usuario), podrían utilizarse Server Actions o API Routes sin afectar la arquitectura existente.
 
-## Mejoras posibles:
+## Qué mejoraría con más tiempo
 
 - Incorporar un slug en la entidad project, para mejorar la UX a la hora de representar al proyecto en la URL
 
@@ -47,7 +45,7 @@ Para escenarios más dinámicos (creación, edición o acciones del usuario), po
 
 - Manejo de errores
 
-## Qué conscientemente dejaste fuera:
+## Qué conscientemente dejé fuera
 
 - Autentificación y autorización
 
