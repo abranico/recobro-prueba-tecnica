@@ -10,12 +10,10 @@ export async function getAllProjects(tenantId: string): Promise<Project[]> {
 }
 
 export async function getProjectCount(tenantId: string): Promise<number> {
-  await new Promise((resolve) => setTimeout(resolve, 500));
   return projects.filter((project) => project.tenant_id === tenantId).length;
 }
 
 export async function getProjectById(id: string): Promise<Project | null> {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
   const project = projects.find((project) => project.id === id);
   return project ? projectMapper(project) : null;
 }
