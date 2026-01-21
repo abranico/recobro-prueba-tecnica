@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prueba técnica Next.js – Recobro
 
-## Getting Started
+## Descripción general
 
-First, run the development server:
+Esta aplicación fue desarrollada como prueba técnica utilizando Next.js, con foco en arquitectura, separación de responsabilidades y criterio técnico por sobre la cantidad de funcionalidades implementadas.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+La aplicación representa un sistema multi-tenant de proyectos, donde cada tenant corresponde a una organización distinta.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Decisiones técnicas clave
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Se implementó una arquitectura basada en principios de Clean Architecture, con un enfoque cercano a DDD:
 
-## Learn More
+- La carpeta domain se organizó en subcarpetas como entities y enums, permitiendo una mejor separación de responsabilidades y facilitando la escalabilidad del modelo de dominio a futuro.
 
-To learn more about Next.js, take a look at the following resources:
+- Los datos provenientes de la capa de infraestructura se modelan como schemas, que luego son transformados a entidades de dominio mediante mappers, evitando acoplar el dominio a detalles de persistencia.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- La lógica de negocio y el acceso a datos se centralizan en services y repositories. Esta separación permite exponer la lógica tanto mediante Server Components, Server Actions o API Routes sin modificar el dominio, facilitando una futura migración a una base de datos real.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Otras decisiones relevantes:
 
-## Deploy on Vercel
+- El tenant utiliza un UUID como identificador interno no enumerable, mientras que el slug se usa como identificador público en la URL.
+- Se agregó el campo description a la entidad Project para enriquecer la vista de detalle, manteniendo los campos obligatorios indicados en los requerimientos.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Cómo resolviste el multi-tenant
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El aislamiento entre tenants se garantiza a nivel de acceso a datos:
+
+1. El tenant se obtiene a partir de la URL y se valida su existencia.
+2. A partir del slug se resuelve el identificador único del tenant.
+3. Todos los servicios relacionados con proyectos reciben explícitamente el tenantId como parámetro, asegurando que los datos consultados correspondan únicamente a ese tenant.
+
+## Cómo separaste Server / Client:
+
+Se priorizó el uso de Server Components para la carga inicial de datos, aprovechando las capacidades de renderizado del lado del servidor que ofrece Next.js.
+
+Dado que las operaciones actuales son únicamente lecturas ejecutadas al renderizar las páginas, no fue necesario el uso de Client Components.
+
+Para escenarios más dinámicos (creación, edición o acciones del usuario), podrían utilizarse Server Actions o API Routes sin afectar la arquitectura existente.
+
+## Mejoras posibles:
+
+- Incorporar un slug en la entidad project, para mejorar la UX a la hora de representar al proyecto en la URL
+
+- Cacheo de consultas para evitar llamadas duplicadas
+
+- Manejo de errores
+
+## Qué conscientemente dejaste fuera:
+
+- Autentificación y autorización
+
+- Persistencia real con una base de datos
+
+- Separación de utilidades genéricas en una carpeta como lib, ya que la lógica compartida se encuentra definida dentro de los servicios actuales.
