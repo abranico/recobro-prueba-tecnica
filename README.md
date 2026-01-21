@@ -4,9 +4,6 @@ Esta aplicación fue desarrollada como prueba técnica utilizando Next.js, con f
 
 La aplicación representa un sistema multi-tenant de proyectos, donde cada tenant corresponde a una organización distinta.
 
-Los datos utilizados se encuentran mockeados, pero estructurados de forma que simulan el acceso a una base de datos real.  
-Además, se incorpora una latencia artificial en los servicios para representar tiempos de respuesta y poder evaluar el comportamiento de la aplicación en escenarios más cercanos a producción.
-
 ## Decisiones técnicas clave
 
 Se implementó una arquitectura basada en principios de Clean Architecture, con un enfoque cercano a DDD:
@@ -53,3 +50,5 @@ Para escenarios más dinámicos (creación, edición o acciones del usuario), po
 - Persistencia real con una base de datos
 
 - Separación de utilidades genéricas en una carpeta como lib, ya que la lógica compartida se encuentra definida dentro de los servicios actuales.
+
+- UI visualmente atractiva, ya que se priorizó la arquitectura, organización del código y criterios técnicos por sobre el diseño visual.
