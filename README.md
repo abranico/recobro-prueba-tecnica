@@ -1,10 +1,11 @@
 # Prueba técnica Next.js – Recobro
 
-## Descripción general
-
 Esta aplicación fue desarrollada como prueba técnica utilizando Next.js, con foco en arquitectura, separación de responsabilidades y criterio técnico por sobre la cantidad de funcionalidades implementadas.
 
 La aplicación representa un sistema multi-tenant de proyectos, donde cada tenant corresponde a una organización distinta.
+
+Los datos utilizados se encuentran mockeados, pero estructurados de forma que simulan el acceso a una base de datos real.  
+Además, se incorpora una latencia artificial en los servicios para representar tiempos de respuesta y poder evaluar el comportamiento de la aplicación en escenarios más cercanos a producción.
 
 ## Decisiones técnicas clave
 
