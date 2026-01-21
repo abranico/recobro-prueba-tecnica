@@ -4,5 +4,6 @@ export interface Project {
   id: string;
   tenantId: string;
   name: string;
+  description: string;
   status: ProjectStatus;
 }
