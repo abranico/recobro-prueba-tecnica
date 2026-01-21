@@ -1,6 +1,6 @@
 import { Tenant } from "@/domain/entities/tenant";
 import { tenants } from "../data/db";
-import { tenantMapper } from "../data/mappers/tenant";
+import { tenantMapper } from "../data/mappers/tenant.mapper";
 
 export async function getTenantBySlug(slug: string): Promise<Tenant | null> {
   await new Promise((resolve) => setTimeout(resolve, 500));
